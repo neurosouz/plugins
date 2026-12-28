@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/neurosouz/plugins/main/install.json
 
 ## Установка
 
-Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.5.0](https://github.com/neurosouz/plugins/tree/v0.5.0). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
+Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.5.1](https://github.com/neurosouz/plugins/tree/v0.5.1). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
 
 Для проверки в любом клиенте сверь имена доступных навыков с папками в `plugins/neurosouz/skills/` выбранного выпуска.
 
@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/neurosouz/plugins/main/install.json
 ### BB
 
 ```sh
-bb plugin install git:https://github.com/neurosouz/plugins.git@v0.5.0
+bb plugin install git:https://github.com/neurosouz/plugins.git@v0.5.1
 ```
 
 Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки выполни `bb skill list`.
@@ -35,7 +35,7 @@ bb plugin install git:https://github.com/neurosouz/plugins.git@v0.5.0
 ### Claude Code
 
 ```sh
-claude plugin install neurosouz --marketplace 'https://github.com/neurosouz/plugins.git#v0.5.0'
+claude plugin install neurosouz --marketplace 'https://github.com/neurosouz/plugins.git#v0.5.1'
 ```
 
 Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Выполни `claude plugin details neurosouz@neurosouz` и проверь раздел Skills.
@@ -43,14 +43,14 @@ claude plugin install neurosouz --marketplace 'https://github.com/neurosouz/plug
 Если клиент не знает параметр `--marketplace`, выполни в терминале эти две команды вместо первой.
 
 ```sh
-claude plugin marketplace add 'https://github.com/neurosouz/plugins.git#v0.5.0'
+claude plugin marketplace add 'https://github.com/neurosouz/plugins.git#v0.5.1'
 claude plugin install neurosouz@neurosouz
 ```
 
 ### Codex
 
 ```sh
-codex plugin marketplace add https://github.com/neurosouz/plugins.git --ref v0.5.0
+codex plugin marketplace add https://github.com/neurosouz/plugins.git --ref v0.5.1
 codex plugin add neurosouz@neurosouz
 ```
 
