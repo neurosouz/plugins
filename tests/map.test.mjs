@@ -48,3 +48,11 @@ test('Both roles distinguish changing counts from recorded evidence and navigati
     assert.match(section, /редактор/i)
   }
 })
+
+test('Author names cards by subject and the reviewer reads the path before the article', () => {
+  for (const name of names) assert.ok(skill(name).includes('x-nsz-short'), name)
+  const author = skill('neurosouz-contribute')
+  assert.match(author, /до 28 знаков.*до 48/)
+  assert.match(author, /от общего к конкретному/)
+  assert.match(skill('neurosouz-proof'), /путь до каждой новой карточки, не открывая статьи/)
+})

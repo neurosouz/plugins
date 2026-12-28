@@ -3,8 +3,8 @@
   "plugin": {
     "name": "neurosouz",
     "repository": "https://github.com/neurosouz/plugins",
-    "tag": "v0.5.0",
-    "commit": "6a3fda52379e4e39a962fd754e25fc400bd2463f",
+    "tag": "v0.5.1",
+    "commit": "6c68bfe5d122ed96fcb91de92c7c3ce8814a55da",
     "skills": {
       "neurosouz-contribute": "Показать вклад, потребности и связи в одном PR библиотеки.",
       "neurosouz-proof": "Проверить изменение карты и обоснованность выводов."
@@ -24,8 +24,8 @@
     "git",
     "ls-remote",
     "https://github.com/neurosouz/plugins.git",
-    "refs/tags/v0.5.0",
-    "refs/tags/v0.5.0^{}"
+    "refs/tags/v0.5.1",
+    "refs/tags/v0.5.1^{}"
   ],
   "clients": {
     "bb": {
@@ -42,7 +42,7 @@
           "bb",
           "plugin",
           "install",
-          "git:https://github.com/neurosouz/plugins.git@v0.5.0"
+          "git:https://github.com/neurosouz/plugins.git@v0.5.1"
         ]
       ],
       "verify": [
@@ -63,7 +63,7 @@
           "list"
         ]
       ],
-      "expect": "neurosouz@0.5.0 running, ожидаемый источник и все имена из plugin.skills."
+      "expect": "neurosouz@0.5.1 running, ожидаемый источник и все имена из plugin.skills."
     },
     "claude_code": {
       "scope": "Каталог neurosouz и плагин в профиле текущего пользователя Claude Code.",
@@ -93,7 +93,7 @@
           "install",
           "neurosouz",
           "--marketplace",
-          "https://github.com/neurosouz/plugins.git#v0.5.0"
+          "https://github.com/neurosouz/plugins.git#v0.5.1"
         ]
       ],
       "if_marketplace_flag_missing": [
@@ -102,7 +102,7 @@
           "plugin",
           "marketplace",
           "add",
-          "https://github.com/neurosouz/plugins.git#v0.5.0"
+          "https://github.com/neurosouz/plugins.git#v0.5.1"
         ],
         [
           "claude",
@@ -132,7 +132,7 @@
           "neurosouz@neurosouz"
         ]
       ],
-      "expect": "Версия 0.5.0, статус enabled и все имена из plugin.skills в разделе Skills."
+      "expect": "Версия 0.5.1, статус enabled и все имена из plugin.skills в разделе Skills."
     },
     "codex": {
       "scope": "Каталог neurosouz и плагин в текущем профиле Codex CLI.",
@@ -159,7 +159,7 @@
           "add",
           "https://github.com/neurosouz/plugins.git",
           "--ref",
-          "v0.5.0"
+          "v0.5.1"
         ],
         [
           "codex",
@@ -186,7 +186,7 @@
           "--json"
         ]
       ],
-      "expect": "Версия 0.5.0, installed и enabled равны true. Для каждого имени из plugin.skills проверь skills/<имя>/SKILL.md в каталоге установленного плагина из ответа команды add. Если путь неизвестен, попроси проверить имена в новом чате. Список плагинов сам по себе не подтверждает доступность навыков. В новом чате могут отображаться полные имена с префиксом neurosouz:, например neurosouz:neurosouz-proof. Не запрашивай содержимое контекста клиента."
+      "expect": "Версия 0.5.1, installed и enabled равны true. Для каждого имени из plugin.skills проверь skills/<имя>/SKILL.md в каталоге установленного плагина из ответа команды add. Если путь неизвестен, попроси проверить имена в новом чате. Список плагинов сам по себе не подтверждает доступность навыков. В новом чате могут отображаться полные имена с префиксом neurosouz:, например neurosouz:neurosouz-proof. Не запрашивай содержимое контекста клиента."
     }
   },
   "manual": "https://github.com/neurosouz/plugins#установка",
