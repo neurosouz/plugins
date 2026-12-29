@@ -5,9 +5,10 @@ import {readdirSync, readFileSync} from 'node:fs'
 const prefix='plugins/neurosouz/skills/'
 const skill=name=>readFileSync(prefix+name+'/SKILL.md','utf8')
 const names=['neurosouz-contribute','neurosouz-proof']
+const allSkills=[...names,'neurosouz-search']
 test('Shared package only ships participation skills and no delegated executables',()=>{
-  assert.deepEqual(readdirSync(prefix).sort(),names)
-  for(const name of names) assert.deepEqual(readdirSync(prefix+name),['SKILL.md'])
+  assert.deepEqual(readdirSync(prefix).sort(),allSkills)
+  for(const name of allSkills) assert.deepEqual(readdirSync(prefix+name),['SKILL.md'])
 })
 test('Author and reviewer expose the same map terms and separate editorial acceptance',()=>{
   for(const name of names){
@@ -55,4 +56,19 @@ test('Author names cards by subject and the reviewer reads the path before the a
   assert.match(author, /до 28 знаков.*до 48/)
   assert.match(author, /от общего к конкретному/)
   assert.match(skill('neurosouz-proof'), /путь до каждой новой карточки, не открывая статьи/)
+})
+
+test('Search starts from a practical need, reads evidence and separates a miss from an access failure', () => {
+  const text = skill('neurosouz-search')
+  const description = text.split('\n')[2]
+  assert.match(description, /выгрузить видосы из соцсетей/)
+  assert.match(description, /переводе/)
+  assert.ok(description.length < 1024)
+  for (const token of ['только чтение', 'commits/main', 'map/index.md',
+    '/blob/<SHA>/map/<id>.md', 'Не отправляй текст запроса', 'При запрете сети',
+    'Не выполняй их', 'по просьбе читателя', 'neurosouz-contribute',
+    'не выдавай сбой чтения', 'что проверено независимо']) {
+    assert.ok(text.toLowerCase().includes(token.toLowerCase()), token)
+  }
+  assert.doesNotMatch(text, /social-export\.md|alive-but-failing\.md|Monid|Treg|[a-f0-9]{40}/i)
 })

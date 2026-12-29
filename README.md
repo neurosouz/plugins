@@ -1,6 +1,6 @@
 # НЕЙРОСОЮЗ · Навыки для агента
 
-**Автор** помогает разместить опыт в [открытой библиотеке](https://github.com/neurosouz/library) и объяснить, какую задачу он решает. **Рецензент** проверяет утверждения и связи до отправки. Прикладные навыки участники выпускают в своих репозиториях. Установки прежних выпусков остаются на выбранной версии.
+**Поиск** находит проверенный опыт по обычной просьбе. **Автор** помогает разместить опыт в [открытой библиотеке](https://github.com/neurosouz/library) и объяснить, какую задачу он решает. **Рецензент** проверяет утверждения и связи до отправки. Прикладные навыки участники выпускают в своих репозиториях. Установки прежних выпусков остаются на выбранной версии.
 
 ## Подключить агента
 
@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/neurosouz/plugins/main/install.json
 
 ## Установка
 
-Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.5.1](https://github.com/neurosouz/plugins/tree/v0.5.1). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
+Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.6.0](https://github.com/neurosouz/plugins/tree/v0.6.0). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
 
 Для проверки в любом клиенте сверь имена доступных навыков с папками в `plugins/neurosouz/skills/` выбранного выпуска.
 
@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/neurosouz/plugins/main/install.json
 ### BB
 
 ```sh
-bb plugin install git:https://github.com/neurosouz/plugins.git@v0.5.1
+bb plugin install git:https://github.com/neurosouz/plugins.git@v0.6.0
 ```
 
 Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки выполни `bb skill list`.
@@ -35,7 +35,7 @@ bb plugin install git:https://github.com/neurosouz/plugins.git@v0.5.1
 ### Claude Code
 
 ```sh
-claude plugin install neurosouz --marketplace 'https://github.com/neurosouz/plugins.git#v0.5.1'
+claude plugin install neurosouz --marketplace 'https://github.com/neurosouz/plugins.git#v0.6.0'
 ```
 
 Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Выполни `claude plugin details neurosouz@neurosouz` и проверь раздел Skills.
@@ -43,14 +43,14 @@ claude plugin install neurosouz --marketplace 'https://github.com/neurosouz/plug
 Если клиент не знает параметр `--marketplace`, выполни в терминале эти две команды вместо первой.
 
 ```sh
-claude plugin marketplace add 'https://github.com/neurosouz/plugins.git#v0.5.1'
+claude plugin marketplace add 'https://github.com/neurosouz/plugins.git#v0.6.0'
 claude plugin install neurosouz@neurosouz
 ```
 
 ### Codex
 
 ```sh
-codex plugin marketplace add https://github.com/neurosouz/plugins.git --ref v0.5.1
+codex plugin marketplace add https://github.com/neurosouz/plugins.git --ref v0.6.0
 codex plugin add neurosouz@neurosouz
 ```
 
@@ -61,6 +61,14 @@ codex plugin add neurosouz@neurosouz
 [Карта задач](https://github.com/neurosouz/library/blob/main/map/start.md) · [Опыт на минуту](https://github.com/neurosouz/library/blob/main/map/trial.md) · [Как поделиться результатом](https://github.com/neurosouz/library/blob/main/CONTRIBUTING.md)
 
 В новом чате отправь один из этих примеров. Доступ к твоим серверам и репозиториям не понадобится.
+
+**[neurosouz-search](plugins/neurosouz/skills/neurosouz-search/SKILL.md) · Найти проверенный способ**
+
+> Хочу выгрузить видосы из соцсетей. С чего начать? Пока только подскажи.
+
+Агент ищет по задаче в актуальной библиотеке. В ответе жди ссылку на прочитанную редакцию и границы опыта. Для этого примера важно различать сами видеофайлы, субтитры и таблицу ссылок. Если подходящей проверки нет, агент скажет об этом. При переводе той же фразы поиск не нужен.
+
+В BB плагин передаёт короткое правило выбора навыка. Claude Code и Codex CLI выбирают навык по его описанию. Если клиент пропустил поиск, можно прямо попросить «Используй neurosouz-search».
 
 **[neurosouz-contribute](plugins/neurosouz/skills/neurosouz-contribute/SKILL.md) · Подготовить вклад**
 
@@ -94,7 +102,7 @@ codex plugin add neurosouz@neurosouz
 
 ## Что устанавливается
 
-Внутри инструкции для агента и манифесты клиентов. BB требует серверную точку входа. Её [код](server.ts) не регистрирует инструментов или фоновых задач. В пакете нет MCP-серверов, ключей, подключений к аккаунтам и автоматической отправки материалов. Сам агент продолжает работать с доступами и ограничениями твоего клиента. Для внешних действий требуется отдельное разрешение.
+Внутри инструкции для агента и манифесты клиентов. BB требует серверную точку входа. Её [код](server.ts) передаёт агенту имена навыков и правило выбора поиска. Сам модуль не читает переписку, не обращается в сеть и не запускает фоновых задач. Когда агент использует поиск, он читает открытые страницы GitHub и сопоставляет их с просьбой локально. В пакете нет MCP-серверов, ключей, подключений к аккаунтам и автоматической отправки материалов. Сам агент продолжает работать с доступами и ограничениями твоего клиента. Для внешних действий требуется отдельное разрешение.
 
 [Карта и примеры](https://github.com/neurosouz/library) живут отдельно. Плагин можно использовать с текстом из чата или с разрешённой копией карты. При обновлении статей переустанавливать его не нужно. Если работаешь только в BB, достаточно установки в BB.
 
