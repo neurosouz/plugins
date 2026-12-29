@@ -71,3 +71,10 @@ test('Check for an existing installation across catalogues before adding a copy'
   assert.match(spec.workflow.join(' '), /из другого каталога.*остановись до установки второй копии/);
   assert.ok(readme.includes('neurosouz@neurosouz'));
 });
+
+test('The installer offers an ordinary request, independent of the exact skill name', () => {
+  assert.ok(spec.plugin.skills['neurosouz-search'])
+  assert.match(spec.first_try.search, /выгрузить видосы/)
+  assert.doesNotMatch(spec.first_try.search, /neurosouz|нейросоюз|вики|плагин/i)
+  assert.ok(readme.includes(spec.first_try.search))
+})

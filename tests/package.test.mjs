@@ -2,14 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { createFakePluginHost, experimental_scanPublicSdkOnly } from "@get-bb/plugin-sdk/testing";
+import { createFakePluginHost, experimental_scanPublicSdkOnly, makePluginAgentConfigurationContext } from "@get-bb/plugin-sdk/testing";
 import plugin from "../dist/server.js";
 
 const read = p => readFileSync(p, "utf8");
 const json = p => JSON.parse(read(p));
 const pkg = json("package.json");
 const base = "./plugins/neurosouz";
-const names = ["neurosouz-contribute", "neurosouz-proof"];
+const names = ["neurosouz-contribute", "neurosouz-proof", "neurosouz-search"];
 const catalog = json(".agents/plugins/marketplace.json");
 const claude = json(".claude-plugin/marketplace.json");
 
@@ -57,6 +57,16 @@ test("BB plugin loads with no SDK calls or runtime dependencies",async () => {
   const {bb,harness}=createFakePluginHost({pluginId:meta.pluginId, agentSkillIds:names});
   try {
     await plugin(bb);
+    for (const id of ["codex", "claude-code"]) {
+      const session = await harness.behavior.resolveAgentConfiguration(
+        makePluginAgentConfigurationContext({provider: {id}}));
+      assert.deepEqual(session.skills.slice().sort(), names);
+      assert.deepEqual(session.tools, []);
+      assert.match(session.instructions, /neurosouz-search/);
+      assert.match(session.instructions, /выгрузки данных/);
+      assert.match(session.instructions, /при переводе/);
+      assert.doesNotMatch(session.instructions, /Monid|Treg|social-export|YouTube|Reels|https?:/i);
+    }
     assert.deepEqual(harness.inspection.sdk.calls, []);
   } finally { await harness.lifecycle.dispose(); }
 });
@@ -72,4 +82,15 @@ test("Organisation, installation id and manifest links agree", () => {
     assert.equal(meta.repository, repo);
     assert.equal(meta.homepage, repo);
   }
+});
+
+test("Both lockfile versions and all catalog descriptions match the release", () => {
+  const lock = json("package-lock.json");
+  assert.equal(lock.version, pkg.version);
+  assert.equal(lock.packages[""].version, pkg.version);
+  for (const text of [pkg.description, claude.metadata.description, claude.plugins[0].description,
+    json(base + "/plugin.json").extensions["com.openai"].interface.shortDescription]) {
+    assert.equal(text, pkg.bb.description);
+  }
+  for(const name of names) assert.ok(read(base + "/README.md").includes(name));
 });
